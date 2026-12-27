@@ -1489,6 +1489,47 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 </script>
   
+  <style>
+#hunterVoiceButton {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 99999;
+  background: #101b35;
+  color: #00d9ff;
+  border: 1px solid #00d9ff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-weight: bold;
+  box-shadow: 0 0 15px #00d9ff55;
+}
+</style>
+
+<button id="hunterVoiceButton"
+onclick="playHunterVoice()">
+🔊 VOICE SYSTEM
+</button>
+
+<script>
+function playHunterVoice() {
+  if (!("speechSynthesis" in window)) {
+    alert("Voice tidak didukung browser ini.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(
+    "Welcome back, Hunter. Your system is ready. Arise!"
+  );
+
+  voice.lang = "en-US";
+  voice.rate = 0.85;
+  voice.pitch = 0.65;
+
+  speechSynthesis.speak(voice);
+}
+</script>
 </body>  
   
 </html>
