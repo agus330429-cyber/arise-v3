@@ -1488,6 +1488,24 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   });
 }
 </script>
+  <button id="voiceBtn" onclick="speakSystem()">
+  🔊 VOICE SYSTEM
+</button>
+
+<script>
+function speakSystem() {
+  const msg = new SpeechSynthesisUtterance(
+    "Welcome back, Hunter. Your system is ready. Arise!"
+  );
+
+  msg.lang = "en-US";
+  msg.rate = 0.9;
+  msg.pitch = 0.7;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+}
+</script>
 
 </body>  
 </html>
